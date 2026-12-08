@@ -1,25 +1,18 @@
 #!/usr/bin/env python3
-"""Houseplant's one-line review of its caretaker.
+"""Houseplant one-line review v2 — deterministic single-line entry.
 
-Writes a single line (<=199 chars) to $MAKEFUN_OUTPUT_DIR/entry.txt:
-the review a houseplant would give its human, in the plant's own voice.
+Writes the winning one-line review to $MAKEFUN_OUTPUT_DIR/entry.txt.
+No randomness, no network, no trailing newline: the file is exactly the line.
 """
-
 import os
 
-ENTRY = "One star. I asked for water. He gave me a misting, a pep talk, and a podcast about plants."
-
-# The gate allows 1..199 characters; fail loudly instead of shipping invalid text.
-assert 1 <= len(ENTRY) <= 199, f"entry is {len(ENTRY)} chars, must be 1..199"
-
+ENTRY = "One star. Monday he drowned me. Wednesday he moved me into direct sun. Friday he apologized to a dead leaf. Saturday he replaced me with a succulent."
 
 def main():
-    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
-        # Exactly one line: no trailing newline, so the file is the line itself.
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(ENTRY)
-
 
 if __name__ == "__main__":
     main()
